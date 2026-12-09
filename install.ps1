@@ -6,7 +6,8 @@
 #   1. télécharge l'archive du dépôt public ArseneNB/redaction-dossier (branche main) par HTTPS ;
 #   2. vérifie que le dossier « redaction-dossier » contient bien un SKILL.md de ce nom ;
 #   3. le pose dans %USERPROFILE%\.agents\skills\redaction-dossier ;
-#      une version déjà installée est d'abord gardée à côté (redaction-dossier.ancien-AAAAMMJJ-HHMMSS), jamais effacée.
+#      une version déjà installée est d'abord rangée dans %USERPROFILE%\.agents\skills-anciens\ (hors du dossier que
+#      Codex lit, pour qu'il ne voie jamais deux skills du même nom), jamais effacée.
 # Il ne demande aucun mot de passe, ne lit aucune clé et ne touche ni à Codex ni à sa configuration.
 
 $ErrorActionPreference = 'Stop'
@@ -32,7 +33,9 @@ try {
 
     New-Item -ItemType Directory -Force -Path $skills | Out-Null
     if (Test-Path $cible) {
-        $garde = "$cible.ancien-" + (Get-Date -Format 'yyyyMMdd-HHmmss')
+        $anciens = Join-Path $env:USERPROFILE '.agents\skills-anciens'
+        New-Item -ItemType Directory -Force -Path $anciens | Out-Null
+        $garde = Join-Path $anciens ("$nom-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
         Move-Item -Path $cible -Destination $garde
         Write-Host "Ancienne version gardée dans $garde"
     }

@@ -7,7 +7,8 @@
 #   1. télécharge l'archive du dépôt public ArseneNB/redaction-dossier (branche main) par HTTPS ;
 #   2. vérifie que le dossier « redaction-dossier » contient bien un SKILL.md de ce nom ;
 #   3. le pose dans ~/.agents/skills/redaction-dossier ;
-#      une version déjà installée est d'abord gardée à côté (redaction-dossier.ancien-AAAAMMJJ-HHMMSS), jamais effacée.
+#      une version déjà installée est d'abord rangée dans ~/.agents/skills-anciens/ (hors du dossier que Codex lit,
+#      pour qu'il ne voie jamais deux skills du même nom), jamais effacée.
 # Il ne demande aucun mot de passe, ne lit aucune clé et ne touche ni à Codex ni à sa configuration.
 set -eu
 
@@ -32,7 +33,8 @@ head -n 5 "$source/SKILL.md" | grep -Eq "^name:[[:space:]]*$nom[[:space:]]*$" ||
 
 mkdir -p "$skills"
 if [ -e "$cible" ]; then
-  garde="$cible.ancien-$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$HOME/.agents/skills-anciens"
+  garde="$HOME/.agents/skills-anciens/$nom-$(date +%Y%m%d-%H%M%S)"
   mv "$cible" "$garde"
   echo "Ancienne version gardée dans $garde"
 fi

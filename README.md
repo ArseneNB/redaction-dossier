@@ -18,7 +18,7 @@ irm https://raw.githubusercontent.com/ArseneNB/redaction-dossier/main/install.ps
 curl -fsSL https://raw.githubusercontent.com/ArseneNB/redaction-dossier/main/install.sh | sh
 ```
 
-Le script télécharge ce dépôt, vérifie le skill et le pose dans le dossier des skills de votre compte (`%USERPROFILE%\.agents\skills\redaction-dossier` sous Windows, `~/.agents/skills/redaction-dossier` ailleurs). Une version déjà installée est gardée à côté, jamais effacée. Il ne demande aucun mot de passe et ne touche pas à Codex. Relancez la même commande pour mettre le skill à jour. Lisez les scripts avant de les lancer : [install.ps1](install.ps1), [install.sh](install.sh).
+Le script télécharge ce dépôt, vérifie le skill et le pose dans le dossier des skills de votre compte (`%USERPROFILE%\.agents\skills\redaction-dossier` sous Windows, `~/.agents/skills/redaction-dossier` ailleurs). Une version déjà installée est rangée dans `.agents/skills-anciens/` (hors du dossier que Codex lit, pour qu'il ne voie jamais deux skills du même nom), jamais effacée. Il ne demande aucun mot de passe et ne touche pas à Codex. Relancez la même commande pour mettre le skill à jour. Lisez les scripts avant de les lancer : [install.ps1](install.ps1), [install.sh](install.sh).
 
 **Depuis Codex lui-même** : Codex a un installateur intégré, `$skill-installer`, que sa documentation dit capable de télécharger un skill depuis un autre dépôt. Vous pouvez lui écrire :
 

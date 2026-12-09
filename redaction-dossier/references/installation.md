@@ -11,7 +11,7 @@ Guide complet et à jour, avec l'installation en une commande : https://github.c
 
 ## 2. Poser le skill
 
-En une commande, Windows (PowerShell) : `irm https://raw.githubusercontent.com/ArseneNB/redaction-dossier/main/install.ps1 | iex` ; macOS ou Linux : `curl -fsSL https://raw.githubusercontent.com/ArseneNB/redaction-dossier/main/install.sh | sh`. Relancer la commande met le skill à jour (l'ancienne version est gardée à côté).
+En une commande, Windows (PowerShell) : `irm https://raw.githubusercontent.com/ArseneNB/redaction-dossier/main/install.ps1 | iex` ; macOS ou Linux : `curl -fsSL https://raw.githubusercontent.com/ArseneNB/redaction-dossier/main/install.sh | sh`. Relancer la commande met le skill à jour (l'ancienne version est rangée dans `.agents/skills-anciens/`, hors du dossier que Codex lit).
 
 À la main : copiez le dossier `redaction-dossier` dans le dossier des skills de votre compte : `$HOME/.agents/skills/` selon la documentation, soit `%USERPROFILE%\.agents\skills\redaction-dossier\` sous Windows (chemin déduit, la page ne donne pas la forme Windows). Codex le voit seul (sinon, redémarrez-le) ; il le choisit quand la demande s'y prête, ou quand vous écrivez `$redaction-dossier`.
 
